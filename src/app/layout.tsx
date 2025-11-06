@@ -1,3 +1,5 @@
+import { Providers } from './providers';
+import { AuthProvider } from '../context/AuthContext';
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -24,11 +26,23 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+      <head>
+        <meta
+          name="darkreader"
+          content="disable"
+        />
+        <meta
+          name="format-detection"
+          content="telephone=no, date=no, email=no, address=no"
+        />
+      </head>
+      <body>
+      <Providers>
+      <AuthProvider>
+      {children}
+      </AuthProvider>
+    </Providers>
+    </body>
     </html>
   );
 }
